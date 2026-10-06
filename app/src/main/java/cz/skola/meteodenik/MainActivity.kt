@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             MeteoDenikTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Karel",
+                        name = "Karel_T",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
