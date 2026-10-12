@@ -1,0 +1,1 @@
+CO appka bude umět
