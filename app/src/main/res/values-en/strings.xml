@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather Diary</string>
+
+    <string name="seznam_titulek">My cities</string>
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature is not available</string>
+    <string name="otevri_detail">Open city detail</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+
+    <string name="title_activity_detail_mesta">City detail</string>
+    <string name="detail_titulek">City detail</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="detail_souhrn">It is %2$.1f °C in %1$s right now</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — recorded in Weather Diary</string>
+    <string name="poslat_zpravu">Add record</string>
+    <string name="baterie_format">Battery: %1$d %%</string>
+
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">We only need your approximate location to show the weather for the city you are in right now. We never send it anywhere and we do not store it.</string>
+    <string name="poloha_pokracovat">Got it, continue</string>
+    <string name="poloha_povolena">Location access granted</string>
+    <string name="poloha_souradnice">You are approximately at %1$.4f, %2$.4f</string>
+    <string name="poloha_neznama">We could not determine your location. Pick a city from the list instead.</string>
+    <string name="poloha_bez_opravneni">Everything else works without location access. Pick a city from the list, or allow location in the app settings.</string>
+    <string name="otevrit_nastaveni">Open app settings</string>
+
+    <string name="popis_ikony_teploty">Thermometer</string>
+</resources>
