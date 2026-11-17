@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import cz.skola.meteodenik.gui.MestaObrazovka
+import cz.skola.meteodenik.navigace.MeteoDenikNavHost
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 private const val TAG = "Cyklus"
@@ -14,7 +15,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "MainActivity onCreate (savedInstanceState = $savedInstanceState")
         enableEdgeToEdge()
-        setContent { MeteoDenikTheme() {MestaObrazovka()}
+        setContent { MeteoDenikTheme() { MeteoDenikNavHost() }
         }
     }
 

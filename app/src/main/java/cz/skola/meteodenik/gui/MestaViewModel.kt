@@ -2,6 +2,7 @@ package cz.skola.meteodenik.gui
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
+import cz.skola.meteodenik.data.MestaZdroj
 import cz.skola.meteodenik.model.MestaUiState
 import cz.skola.meteodenik.model.Mesto
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 class MestaViewModel: ViewModel() {
-    private val _uiState = MutableStateFlow(MestaUiState(mesta = ukazkovaMesta))
+    private val _uiState = MutableStateFlow(MestaUiState(mesta = MestaZdroj.mesta.value))
     val uiState: StateFlow<MestaUiState> = _uiState.asStateFlow()
 
     fun pridejMesto(nazev: String){
@@ -18,13 +19,12 @@ class MestaViewModel: ViewModel() {
         if (cisty.isBlank()){
             return
         }
-        _uiState.update { stary -> stary.copy(mesta = stary.mesta + Mesto(
-            nazev = cisty,
-            teplotaC = null,
-            id = (stary.mesta.maxOfOrNull { it.id } ?: 0) + 1)) }
+        MestaZdroj.pridej(cisty)
+        _uiState.update { stary -> stary.copy(mesta = MestaZdroj.mesta.value)}
     }
     fun smazMesto(id: Int) {
-        _uiState.update { stary -> stary.copy(mesta = stary.mesta.filterNot { it.id == id }) }
+        MestaZdroj.smaz(id)
+        _uiState.update { stary -> stary.copy(mesta = MestaZdroj.mesta.value) }
     }
     override fun onCleared() {
         super.onCleared()
