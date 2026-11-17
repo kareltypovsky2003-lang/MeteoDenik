@@ -6,3 +6,10 @@ data class Mesto(
     val id: Int
 )
 
+data class MestaUiState(
+    val mesta: List<Mesto> = emptyList(),
+    val vybraneMestoId: Int? = null,
+    val nacitaSe: Boolean = false,
+    val chyba: String? = null
+)
+

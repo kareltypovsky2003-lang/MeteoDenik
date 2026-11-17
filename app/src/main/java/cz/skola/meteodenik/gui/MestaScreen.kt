@@ -44,6 +44,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.model.Mesto
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
@@ -133,13 +135,13 @@ fun MestaObsah(mesta: List<Mesto>, novyNazev: String, onNovyNazevChange: (String
 }
 
 @Composable
-fun MestaObrazovka(modifier: Modifier = Modifier) {
-    var novyNazev by rememberSaveable { mutableStateOf("") }
-    var mesta by remember { mutableStateOf(ukazkovaMesta) }
+fun MestaObrazovka(modifier: Modifier = Modifier, vm: MestaViewModel = viewModel()) {
+    var novyNazev by rememberSaveable { mutableStateOf("") } // Rozepsaný text je čistě prezentační stav textového pole (Viewmodel zajímá až potvrzený název po kliknutí na Přidat) a rememberSaveable ho udrží i při otočení obrazovky bez zbytečného posílání každého znaku přes StateFlow.
+    val stav by vm.uiState.collectAsStateWithLifecycle()
     var jeDuplikat by rememberSaveable { mutableStateOf(false) }
 
     MestaObsah(
-        mesta = mesta,
+        mesta = stav.mesta,
         novyNazev = novyNazev,
         onNovyNazevChange = {
             novyNazev = it
@@ -147,20 +149,17 @@ fun MestaObrazovka(modifier: Modifier = Modifier) {
         },
         onPridatMesto = {
             val nazev = novyNazev.trim()
-            if (mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
+            if (stav.mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
                 jeDuplikat = true
-            } else if (nazev.isNotEmpty()) {
-                mesta = mesta + Mesto(
-                    id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
-                    nazev = nazev,
-                    teplotaC = null
-                )
+            } else {
+                vm.pridejMesto(novyNazev)
                 novyNazev = ""
             }
+
         },
         jeChyba = jeDuplikat,
-        onSmazatMesto = { id ->
-            mesta = mesta.filterNot { it.id == id }
+        onSmazatMesto = {
+            id -> vm.smazMesto(id)
         },
         modifier = modifier
     )
