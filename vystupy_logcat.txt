@@ -1,0 +1,23 @@
+Cvičení 11.2 — Tři různé chyby a výstupy z Logcatu
+===================================================
+
+1) Bez připojení / neplatná doména — DuvodSelhani.BEZ_PRIPOJENI
+   Snímek: open-meteo_invalid.png
+   Hláška v aplikaci: „Nejste připojeni k internetu. Zkontrolujte Wi-Fi nebo mobilní data.“
+   Poznámka (proč stejná hláška u letadlového režimu i neplatné domény):
+   V obou případech selže překlad doménového jména (DNS) výjimkou UnknownHostException,
+   kterou bezpecneVolani převádí na BEZ_PRIPOJENI. Na rozdíl od neplatné cesty (např.
+   @GET("v1/neexistuje"), kde server odpoví 404 → HttpException → CHYBA_POZADAVKU)
+   u neplatné domény spojení vůbec nevznikne.
+   Logcat (OkHttp):
+   2026-12-02 22:04:46.435 23329-23434 OkHttp                  cz.skola.meteodenik                  I  <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast?latitude=49.1961&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (96ms)
+
+2) Timeout serveru (pomalá síť GSM / Poor) — DuvodSelhani.SERVER_NEODPOVIDA
+   Snímek: GSM_poor.png (už načtené teploty zůstaly zobrazené)
+   Hláška v aplikaci: „Server neodpovídá. Zkuste to prosím za chvíli.“
+   Logcat (OkHttp):
+   2026-12-02 22:10:31.415 23329-23808 OkHttp                  cz.skola.meteodenik                  I  <-- HTTP FAILED: java.net.SocketTimeoutException: timeout. https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (15008ms)
+
+3) Jiná chyba sítě (letadlový režim) — DuvodSelhani.JINA_CHYBA_SITE
+   Snímek: bez_site.png (už načtené teploty zůstaly zobrazené)
+   Hláška v aplikaci: „Spojení se nepovedlo dokončit.“
