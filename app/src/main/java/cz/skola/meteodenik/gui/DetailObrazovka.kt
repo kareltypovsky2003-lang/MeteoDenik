@@ -2,10 +2,8 @@ package cz.skola.meteodenik.gui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -14,15 +12,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.skola.meteodenik.R
 import java.time.format.DateTimeFormatter
 
 private val FORMAT_CASU: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. yyyy HH:mm")
 
 @Composable
-fun DetailObrazovka(onZpet: () -> Unit, vm: DetailViewModel = viewModel()) {
+fun DetailObrazovka(onZpet: () -> Unit, vm: DetailViewModel = hiltViewModel()) {
     val stav by vm.uiState.collectAsStateWithLifecycle()
     val mesto = stav.mesto
     Scaffold { insety ->
@@ -36,14 +34,10 @@ fun DetailObrazovka(onZpet: () -> Unit, vm: DetailViewModel = viewModel()) {
                 Text(stringResource(R.string.mesto_nezname))
             } else {
                 Text(text = mesto.nazev, style = MaterialTheme.typography.headlineMedium)
-                if (stav.nacitaSe) {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                }
                 val pocasi = stav.pocasi
-                val chyba = stav.chyba
                 if (pocasi != null) {
                     Text(
-                        text = "${stringResource(R.string.teplota_format, pocasi.teplotaC)} · ${stringResource(pocasi.stav.textProUzivatele())}",
+                        text = "${textTeploty(pocasi.teplotaC, stav.jednotka)} · ${stringResource(pocasi.stav.textProUzivatele())}",
                         style = MaterialTheme.typography.titleMedium
                     )
                     Text(
@@ -58,12 +52,7 @@ fun DetailObrazovka(onZpet: () -> Unit, vm: DetailViewModel = viewModel()) {
                         text = stringResource(R.string.detail_cas_mereni, pocasi.cas.format(FORMAT_CASU)),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                } else if (chyba != null) {
-                    Text(
-                        text = stringResource(chyba.textProUzivatele()),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                } else if (!stav.nacitaSe) {
+                } else {
                     Text(text = stringResource(R.string.teplota_chybi))
                 }
             }

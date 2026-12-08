@@ -83,4 +83,8 @@
     <string name="detail_vitr">Vítr: %1$.1f km/h</string>
     <string name="detail_cas_mereni">Čas měření: %1$s</string>
     <string name="akce_zpet">Zpět</string>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
+    <string name="akce_hledat">Hledat</string>
+    <string name="hledani_prazdno">Žádné město nebylo nalezeno.</string>
 </resources>

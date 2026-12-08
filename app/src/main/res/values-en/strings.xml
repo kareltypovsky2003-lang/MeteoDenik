@@ -49,4 +49,34 @@
         <item quantity="one">%1$d city</item>
         <item quantity="other">%1$d cities</item>
     </plurals>
+
+    <string name="chyba_bez_pripojeni">You are not connected to the internet. Check Wi-Fi or mobile data.</string>
+    <string name="chyba_server_neodpovida">The server is not responding. Please try again shortly.</string>
+    <string name="chyba_prilis_mnoho_dotazu">Request limit reached. Try again in a minute.</string>
+    <string name="chyba_pozadavku">Failed to load data. Try removing and re-adding the city.</string>
+    <string name="chyba_serveru">Data provider error. Try again later.</string>
+    <string name="chyba_neplatna_odpoved">Server returned an unexpected response. If you are on public Wi-Fi, sign in.</string>
+    <string name="chyba_jina_site">Connection could not be completed.</string>
+    <string name="akce_zkusit_znovu">Try again</string>
+    <string name="akce_obnovit">Refresh</string>
+
+    <string name="stav_jasno">clear</string>
+    <string name="stav_polojasno">partly cloudy</string>
+    <string name="stav_zatazeno">overcast</string>
+    <string name="stav_mlha">fog</string>
+    <string name="stav_mrholeni">drizzle</string>
+    <string name="stav_dest">rain</string>
+    <string name="stav_snezeni">snow</string>
+    <string name="stav_prehanky">showers</string>
+    <string name="stav_bourka">thunderstorm</string>
+    <string name="stav_neznamy">unknown</string>
+
+    <string name="detail_vlhkost">Humidity: %1$d %%</string>
+    <string name="detail_vitr">Wind: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Measured at: %1$s</string>
+    <string name="akce_zpet">Back</string>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
+    <string name="akce_hledat">Search</string>
+    <string name="hledani_prazdno">No city was found.</string>
 </resources>

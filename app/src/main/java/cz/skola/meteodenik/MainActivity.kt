@@ -5,11 +5,13 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import cz.skola.meteodenik.gui.MestaObrazovka
 import cz.skola.meteodenik.navigace.MeteoDenikNavHost
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
+import dagger.hilt.android.AndroidEntryPoint
 
 private const val TAG = "Cyklus"
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

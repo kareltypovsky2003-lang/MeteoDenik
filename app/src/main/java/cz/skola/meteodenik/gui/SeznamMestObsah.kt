@@ -17,12 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.skola.meteodenik.R
+import cz.skola.meteodenik.model.Mesto
 
 @Composable
 fun SeznamMestObsah(
     stav: MestaUiState,
     onZkusitZnovu: () -> Unit,
     onMestoKliknuto: (Int) -> Unit,
+    onSmazatMesto: (Mesto) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxSize()) {
@@ -32,7 +34,9 @@ fun SeznamMestObsah(
         val duvod = stav.chyba
         if (duvod != null) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -44,11 +48,21 @@ fun SeznamMestObsah(
                 }
             }
         }
+        if (stav.mesta.isEmpty() && !stav.nacitaSe) {
+            Text(
+                text = stringResource(R.string.mesta_prazdno),
+                modifier = Modifier.padding(16.dp)
+            )
+        }
         LazyColumn {
             items(stav.mesta, key = { it.mesto.id }) { radek ->
                 MestoKarta(
                     radek = radek,
-                    modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
+                    jednotka = stav.jednotka,
+                    onSmazat = { onSmazatMesto(radek.mesto) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onMestoKliknuto(radek.mesto.id) }
                 )
             }
         }
