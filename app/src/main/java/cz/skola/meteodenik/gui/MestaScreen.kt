@@ -124,7 +124,7 @@ fun MestaObrazovka(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 )
             }
-
+            HistorieSekce()
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
