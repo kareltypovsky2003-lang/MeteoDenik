@@ -123,6 +123,7 @@ fun MestaObrazovka(
                 )
             }
             HistorieSekce()
+            ProviderSekce()
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },

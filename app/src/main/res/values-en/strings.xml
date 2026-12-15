@@ -84,4 +84,10 @@
     <string name="export_csv_popis">Share diary as CSV</string>
     <string name="export_chooser">Share Weather Diary (CSV)</string>
     <string name="export_selhal">CSV export failed.</string>
+
+    <string name="provider_vsechna_mesta">All cities</string>
+    <string name="provider_mesto_2">City #2</string>
+    <string name="provider_neznama_cesta">Unknown path</string>
+    <string name="provider_bez_mereni">no measurement</string>
+    <string name="provider_zadny_zaznam">No record</string>
 </resources>
