@@ -79,4 +79,9 @@
     <string name="prepnout_jednotky">°C / °F</string>
     <string name="akce_hledat">Search</string>
     <string name="hledani_prazdno">No city was found.</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Share diary as CSV</string>
+    <string name="export_chooser">Share Weather Diary (CSV)</string>
+    <string name="export_selhal">CSV export failed.</string>
 </resources>

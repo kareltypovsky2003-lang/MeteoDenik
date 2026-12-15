@@ -87,4 +87,9 @@
     <string name="prepnout_jednotky">°C / °F</string>
     <string name="akce_hledat">Hledat</string>
     <string name="hledani_prazdno">Žádné město nebylo nalezeno.</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Sdílet deník jako CSV</string>
+    <string name="export_chooser">Sdílet MeteoDeník (CSV)</string>
+    <string name="export_selhal">Export do CSV se nezdařil.</string>
 </resources>
